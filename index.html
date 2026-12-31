@@ -56,8 +56,13 @@ document.getElementById('seconds').innerHTML=pad(d.getSeconds());
 var days=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 document.getElementById('dateText').innerHTML=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日　'+days[d.getDay()];}
 clock();setInterval(clock,1000);
-try{var lf=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{month:'long',day:'numeric'});
-document.getElementById('lunarText').innerHTML='農曆 '+lf.format(new Date());}catch(e){}
+try{var now=new Date();
+var yf=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric'}).format(now);
+var cy=parseInt(yf.replace(/[^0-9]/g,''),10);
+var stems='甲乙丙丁戊己庚辛壬癸';var branches='子丑寅卯辰巳午未申酉戌亥';
+var gz='';for(var gi=0;gi<yf.length-1;gi++){if(stems.indexOf(yf[gi])>=0&&branches.indexOf(yf[gi+1])>=0){gz=yf.substr(gi,2)+'年';break;}}if(!gz&&cy>=1&&cy<=60)gz=stems[(cy-1)%10]+branches[(cy-1)%12]+'年';
+var lf=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{month:'long',day:'numeric'});
+document.getElementById('lunarText').innerHTML='農曆 '+gz+lf.format(now);}catch(e){}
 (function(){var d=new Date();var start=new Date(d);start.setDate(d.getDate()-d.getDay());
 var names=['日','一','二','三','四','五','六'];var h='';
 for(var i=0;i<7;i++){var x=new Date(start);x.setDate(start.getDate()+i);
@@ -67,7 +72,7 @@ var items=[['加權指數','TAIEX','%5ETWII'],['凱基台灣TOP50','009816','009
 var mh='';for(var i=0;i<items.length;i++){mh+='<div class="row"><div><div class="name">'+items[i][0]+'</div><div class="code">'+items[i][1]+'</div></div><div><div class="price" id="mp'+i+'">--</div><div class="chg" id="mc'+i+'"></div></div></div>';}
 document.getElementById('market').innerHTML=mh;
 function fmt(n){return n>=1000?n.toLocaleString('en-US',{maximumFractionDigits:2}):n.toFixed(2);}
-function loadOne(i){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+items[i][2]+'?range=5d&interval=1d');
+function loadOne(i){var target='https://query1.finance.yahoo.com/v8/finance/chart/'+items[i][2]+'?range=5d&interval=1d';var url=(loadOne['r'+i]&&loadOne['r'+i]%2)?('https://corsproxy.io/?url='+encodeURIComponent(target)):('https://api.allorigins.win/raw?url='+encodeURIComponent(target));
 fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
 var res=d.chart.result[0];var last=res.meta.regularMarketPrice;var closes=res.indicators.quote[0].close.filter(function(v){return v!==null;});var prev=(closes.length&&Math.abs(closes[closes.length-1]-last)<0.01)?closes[closes.length-2]:closes[closes.length-1];
 var ch=last-prev;var pct=prev?ch/prev*100:0;
@@ -75,7 +80,7 @@ document.getElementById('mp'+i).innerHTML=fmt(last);
 var el=document.getElementById('mc'+i);
 el.innerHTML=(ch>=0?'▲ +':'▼ ')+fmt(ch)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
 el.className='chg '+(ch>=0?'up':'down');
-}).catch(function(){loadOne['r'+i]=(loadOne['r'+i]||0)+1;if(loadOne['r'+i]<=3){setTimeout(function(){loadOne(i);},6000*loadOne['r'+i]);}else{document.getElementById('mp'+i).innerHTML='--';}});}
+}).catch(function(){loadOne['r'+i]=(loadOne['r'+i]||0)+1;if(loadOne['r'+i]<=5){setTimeout(function(){loadOne(i);},6000*loadOne['r'+i]);}else{document.getElementById('mp'+i).innerHTML='--';}});}
 function loadMarket(){if(!window.fetch)return;for(var i=0;i<items.length;i++)(function(k){setTimeout(function(){loadOne(k);},k*700);})(i);
 document.getElementById('marketUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});}
 function wtext(c){if(c===0)return['☀️','晴朗'];if(c<=2)return['🌤️','晴時多雲'];if(c===3)return['☁️','多雲'];
