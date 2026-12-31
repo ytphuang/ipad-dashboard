@@ -14,11 +14,11 @@ body{padding:10px}.shell{max-width:1180px;margin:0 auto}
 .seconds{font-size:24px;vertical-align:top;margin-left:6px}
 .date{font-size:20px;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
 .lunar{font-size:14px;margin-top:4px;opacity:.95}
-.grid{display:grid;grid-template-columns:1fr 1.2fr;grid-gap:14px;gap:14px;margin-top:14px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;grid-gap:14px;gap:14px;margin-top:14px}
 .panel{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(50,55,60,.07)}
 .panel h2{font-size:16px;margin:0 0 10px;letter-spacing:1px}
 .muted{font-size:11px;color:#8a9292;font-weight:400;float:right}
-.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e8eae6}
+#market{display:grid;grid-template-columns:1fr 1fr;grid-gap:0 18px;gap:0 18px}.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e8eae6}
 .row:last-child{border:0}.name{font-size:15px;font-weight:600}.code{font-size:11px;color:#899194}
 .price{font-size:17px;font-weight:600;text-align:right}.chg{font-size:12px;text-align:right}
 .up{color:#c0392b}.down{color:#1e8449}
@@ -29,6 +29,7 @@ body{padding:10px}.shell{max-width:1180px;margin:0 auto}
 .week{display:flex;justify-content:space-between;margin-top:6px}
 .day{text-align:center;width:13%}.day .dw{font-size:12px;color:#8a9292}.day .dn{font-size:20px;font-weight:600;margin:4px 0}
 .day.today .dn{background:#3d5a52;color:#fff;border-radius:50%;width:34px;height:34px;line-height:34px;margin:4px auto}
+.ticker{background:#22392f;color:#fff;border-radius:12px;margin-top:14px;padding:10px 14px;overflow:hidden;white-space:nowrap;font-size:15px}.ticker b{color:#f7c873;margin-right:10px}.tick{display:inline-block;animation:tick 90s linear infinite}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .footer{padding:10px 4px;color:#899194;font-size:11px;display:flex;justify-content:space-between}
 button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13px;font-size:12px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.time{font-size:64px}}
@@ -45,6 +46,7 @@ button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13p
 <div class="wmeta"><span>體感 <b id="feels">--</b>°C</span><span>濕度 <b id="humidity">--</b>%</span><span>風速 <b id="wind">--</b> km/h</span><span>降雨 <b id="rain">--</b> mm</span></div></section>
 <section class="panel" style="margin-top:14px"><h2>本週</h2><div class="week" id="week"></div></section>
 </div></main>
+<div class="ticker"><b>中央社財經</b><span class="tick" id="ticker">快訊載入中…</span></div>
 <div class="footer"><span>資料：Open-Meteo／Yahoo Finance（延遲報價）</span><button id="refresh" type="button">重新整理</button></div>
 </div><script>
 (function(){
@@ -61,19 +63,19 @@ var names=['日','一','二','三','四','五','六'];var h='';
 for(var i=0;i<7;i++){var x=new Date(start);x.setDate(start.getDate()+i);
 h+='<div class="day'+(x.getDate()===d.getDate()&&x.getMonth()===d.getMonth()?' today':'')+'"><div class="dw">週'+names[i]+'</div><div class="dn">'+x.getDate()+'</div></div>';}
 document.getElementById('week').innerHTML=h;})();
-var items=[['加權指數','TAIEX','%5ETWII'],['台積電','2330','2330.TW'],['鴻海','2317','2317.TW'],['費城半導體','SOX','%5ESOX'],['美光','MU','MU'],['那斯達克','NASDAQ','%5EIXIC'],['標普500','S&P 500','%5EGSPC']];
+var items=[['加權指數','TAIEX','%5ETWII'],['凱基台灣TOP50','009816','009816.TW'],['元大台灣50','0050','0050.TW'],['主動統一台股增長','00981A','00981A.TW'],['台積電','2330','2330.TW'],['台達電','2308','2308.TW'],['南亞科','2408','2408.TW'],['費城半導體','SOX','%5ESOX'],['那斯達克','NASDAQ','%5EIXIC'],['標普500','S&P 500','%5EGSPC'],['輝達','NVDA','NVDA'],['IBM','IBM','IBM'],['特斯拉','TSLA','TSLA'],['台積電ADR','TSM','TSM'],['SpaceX','SPCX','SPCX'],['Anthropic','ANT','ANT']];
 var mh='';for(var i=0;i<items.length;i++){mh+='<div class="row"><div><div class="name">'+items[i][0]+'</div><div class="code">'+items[i][1]+'</div></div><div><div class="price" id="mp'+i+'">--</div><div class="chg" id="mc'+i+'"></div></div></div>';}
 document.getElementById('market').innerHTML=mh;
 function fmt(n){return n>=1000?n.toLocaleString('en-US',{maximumFractionDigits:2}):n.toFixed(2);}
-function loadOne(i){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+items[i][2]+'?range=1d&interval=1d');
+function loadOne(i){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+items[i][2]+'?range=5d&interval=1d');
 fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-var m=d.chart.result[0].meta;var last=m.regularMarketPrice;var prev=m.chartPreviousClose;
+var res=d.chart.result[0];var last=res.meta.regularMarketPrice;var closes=res.indicators.quote[0].close.filter(function(v){return v!==null;});var prev=(closes.length&&Math.abs(closes[closes.length-1]-last)<0.01)?closes[closes.length-2]:closes[closes.length-1];
 var ch=last-prev;var pct=prev?ch/prev*100:0;
 document.getElementById('mp'+i).innerHTML=fmt(last);
 var el=document.getElementById('mc'+i);
 el.innerHTML=(ch>=0?'▲ +':'▼ ')+fmt(ch)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
 el.className='chg '+(ch>=0?'up':'down');
-}).catch(function(){document.getElementById('mp'+i).innerHTML='--';});}
+}).catch(function(){if(!loadOne['r'+i]){loadOne['r'+i]=1;setTimeout(function(){loadOne(i);},8000);}else{document.getElementById('mp'+i).innerHTML='--';}});}
 function loadMarket(){if(!window.fetch)return;for(var i=0;i<items.length;i++)loadOne(i);
 document.getElementById('marketUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});}
 function wtext(c){if(c===0)return['☀️','晴朗'];if(c<=2)return['🌤️','晴時多雲'];if(c===3)return['☁️','多雲'];
@@ -89,8 +91,20 @@ document.getElementById('wind').innerHTML=Math.round(c.wind_speed_10m);
 document.getElementById('rain').innerHTML=c.precipitation;
 document.getElementById('weatherUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
 }).catch(function(){document.getElementById('weatherDesc').innerHTML='暫時無法取得天氣';});}
-document.getElementById('refresh').addEventListener('click',function(){loadWeather();loadMarket();});
-loadWeather();loadMarket();setInterval(loadWeather,30*60*1000);setInterval(loadMarket,15*60*1000);
+document.getElementById('refresh').addEventListener('click',function(){function loadNews(){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://feeds.feedburner.com/rsscna/finance');
+fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+var doc=new DOMParser().parseFromString(t,'text/xml');var items=doc.getElementsByTagName('item');var out=[];
+for(var i=0;i<items.length&&i<12;i++){var title=items[i].getElementsByTagName('title')[0];if(title)out.push(title.textContent);}
+if(out.length){var txt=out.join('　◆　')+'　◆　';document.getElementById('ticker').innerHTML=txt+txt;}
+}).catch(function(){});}
+loadWeather();loadMarket();loadNews();setInterval(loadNews,30*60*1000);});
+function loadNews(){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://feeds.feedburner.com/rsscna/finance');
+fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+var doc=new DOMParser().parseFromString(t,'text/xml');var items=doc.getElementsByTagName('item');var out=[];
+for(var i=0;i<items.length&&i<12;i++){var title=items[i].getElementsByTagName('title')[0];if(title)out.push(title.textContent);}
+if(out.length){var txt=out.join('　◆　')+'　◆　';document.getElementById('ticker').innerHTML=txt+txt;}
+}).catch(function(){});}
+loadWeather();loadMarket();loadNews();setInterval(loadNews,30*60*1000);setInterval(loadWeather,30*60*1000);setInterval(loadMarket,15*60*1000);
 function dim(){var h=new Date().getHours();document.body.style.opacity=(h>=23||h<6)?'0.55':'1';}
 dim();setInterval(dim,5*60*1000);
 setInterval(function(){var d=new Date();if(d.getHours()===4&&d.getMinutes()===0)location.reload();},60*1000);
