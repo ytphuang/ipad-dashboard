@@ -1,172 +1,98 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#e8e4dc">
 <title>家庭資訊看板</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang TC","Heiti TC",sans-serif;color:#20252b;background:#e9e5dc}
-body{padding:12px}
-.shell{max-width:1180px;margin:0 auto}
-.hero{position:relative;overflow:hidden;border-radius:18px;padding:22px 26px 20px;background:linear-gradient(120deg,rgba(22,43,54,.88),rgba(71,91,92,.68)),linear-gradient(135deg,#d9b88f,#8ea4a0);color:#fff;min-height:210px;box-shadow:0 8px 24px rgba(30,40,45,.13)}
-.hero:after{content:"";position:absolute;right:-25px;top:-75px;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 45% 45%,#f4c17b 0,#e7a86c 28%,rgba(231,168,108,.12) 29%,transparent 70%);opacity:.75}
-.heroTop{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:2px;color:#e7e9e6}
-.time{position:relative;z-index:1;font-size:92px;font-size:clamp(54px,9vw,92px);font-weight:300;letter-spacing:-4px;line-height:1.08;margin-top:10px}
-.seconds{font-size:24px;letter-spacing:0;vertical-align:top;margin-left:7px;opacity:.85}
-.date{position:relative;z-index:1;font-size:20px;margin-top:8px}
-.lunar{position:relative;z-index:1;font-size:13px;color:#e2e5e1;margin-top:5px}
-.grid{display:grid;grid-template-columns:1.35fr 1fr;grid-gap:14px;gap:14px;margin-top:14px}
-.panel{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:17px 19px;box-shadow:0 5px 18px rgba(50,55,60,.06);min-width:0}
-.panel h2{font-size:17px;font-weight:600;margin:0 0 13px;letter-spacing:1px;display:flex;align-items:center;justify-content:space-between}
-.muted{font-size:12px;color:#7c8588;font-weight:400;letter-spacing:0}
-.weatherMain{display:flex;align-items:center;gap:16px}
-.weatherIcon{font-size:54px;line-height:1}
-.temp{font-size:54px;font-weight:300;letter-spacing:-2px}
-.weatherDesc{font-size:16px;color:#5d696c}
-.weatherMeta{display:flex;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #e2e4e1;color:#5f6a6d;font-size:13px}
-.weatherMeta span{margin-right:15px}
-.marketrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #e7e8e5}
-.marketprice{font-size:17px;font-weight:600;text-align:right}
-.marketchange{font-size:12px;text-align:right;margin-top:2px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:-apple-system,"PingFang TC","Heiti TC",sans-serif;color:#223;background:#eef0ea}
+body{padding:10px}.shell{max-width:1180px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-radius:18px;min-height:200px;color:#fff;background:linear-gradient(180deg,#f7c873 0%,#e8906f 35%,#7d9b8a 70%,#3d5a52 100%)}
+.hero svg{position:absolute;left:0;bottom:0;width:100%;height:75%}
+.heroIn{position:relative;z-index:1;padding:20px 26px}
+.time{font-size:88px;font-weight:300;letter-spacing:-3px;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.seconds{font-size:24px;vertical-align:top;margin-left:6px}
+.date{font-size:20px;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.lunar{font-size:14px;margin-top:4px;opacity:.95}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;grid-gap:14px;gap:14px;margin-top:14px}
+.panel{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(50,55,60,.07)}
+.panel h2{font-size:16px;margin:0 0 10px;letter-spacing:1px}
+.muted{font-size:11px;color:#8a9292;font-weight:400;float:right}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #e8eae6}
+.row:last-child{border:0}.name{font-size:15px;font-weight:600}.code{font-size:11px;color:#899194}
+.price{font-size:17px;font-weight:600;text-align:right}.chg{font-size:12px;text-align:right}
 .up{color:#c0392b}.down{color:#1e8449}
-.marketrow:last-child{border-bottom:0}
-.marketname{font-size:15px;font-weight:600}
-.marketcode{font-size:11px;color:#899194;margin-top:2px}
-.marketlink{font-size:12px;color:#537c78;text-decoration:none;white-space:nowrap}
-.marketlink:after{content:" ↗"}
-.calendar{min-height:175px}
-.note{width:100%;min-height:105px;resize:vertical;border:1px solid #e1e4e1;border-radius:10px;padding:11px;background:#fbfcfa;font:14px/1.6 inherit;color:#30383a;outline:none}
-.noteHint{font-size:11px;color:#8a9292;margin-top:7px}
-.news a{display:block;padding:10px 0;border-bottom:1px solid #e7e8e5;color:#344c50;text-decoration:none;font-size:14px}
-.news a:last-child{border:0}
-.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 4px;color:#899194;font-size:11px}
+.wmain{display:flex;align-items:center}.wicon{font-size:52px;margin-right:16px}
+.temp{font-size:54px;font-weight:300}.wdesc{font-size:16px;color:#5d696c}
+.wmeta{margin-top:12px;padding-top:10px;border-top:1px solid #e2e4e1;color:#5f6a6d;font-size:13px}
+.wmeta span{margin-right:14px}
+.week{display:flex;justify-content:space-between;margin-top:6px}
+.day{text-align:center;width:13%}.day .dw{font-size:12px;color:#8a9292}.day .dn{font-size:20px;font-weight:600;margin:4px 0}
+.day.today .dn{background:#3d5a52;color:#fff;border-radius:50%;width:34px;height:34px;line-height:34px;margin:4px auto}
+.footer{padding:10px 4px;color:#899194;font-size:11px;display:flex;justify-content:space-between}
 button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13px;font-size:12px}
-@media(max-width:720px){body{padding:7px}.grid{grid-template-columns:1fr}.hero{padding:18px;min-height:190px}.panel{padding:15px}.time{font-size:64px}}
-</style>
-</head>
-<body>
-<div class="shell">
- <header class="hero">
-  <div class="heroTop"><span>◉ 家庭資訊看板</span><span id="cityLabel">新北市・台灣時間</span></div>
-  <div class="time"><span id="clock">--:--</span><span class="seconds" id="seconds">--</span></div>
-  <div class="date" id="dateText">正在載入日期…</div>
-  <div class="lunar" id="lunarText">農曆載入中</div>
- </header>
- <main class="grid">
-  <section class="panel">
-   <h2>☁ 天氣資訊 <span class="muted" id="weatherUpdated">資料載入中</span></h2>
-   <div class="weatherMain">
-    <div class="weatherIcon" id="weatherIcon">🌤️</div>
-    <div><div class="temp"><span id="temperature">--</span><span style="font-size:22px">°C</span></div><div class="weatherDesc" id="weatherDesc">正在取得新北市天氣…</div></div>
-   </div>
-   <div class="weatherMeta">
-    <span>體感 <b id="feels">--</b>°C</span>
-    <span>濕度 <b id="humidity">--</b>%</span>
-    <span>風速 <b id="wind">--</b> km/h</span>
-    <span>降雨 <b id="rain">--</b> mm</span>
-   </div>
-  </section>
-  <section class="panel">
-   <h2>📈 市場行情 <span class="muted" id="marketUpdated">資料載入中</span></h2>
-   <div class="marketrow"><div><div class="marketname">台灣加權指數</div><div class="marketcode">TAIEX</div></div><div><div class="marketprice" id="mp0">--</div><div class="marketchange" id="mc0"></div></div></div>
-   <div class="marketrow"><div><div class="marketname">台積電</div><div class="marketcode">2330</div></div><div><div class="marketprice" id="mp1">--</div><div class="marketchange" id="mc1"></div></div></div>
-   <div class="marketrow"><div><div class="marketname">鴻海</div><div class="marketcode">2317</div></div><div><div class="marketprice" id="mp2">--</div><div class="marketchange" id="mc2"></div></div></div>
-   <div class="marketrow"><div><div class="marketname">費城半導體</div><div class="marketcode">SOX</div></div><div><div class="marketprice" id="mp3">--</div><div class="marketchange" id="mc3"></div></div></div>
-   <div class="marketrow"><div><div class="marketname">美光</div><div class="marketcode">MU</div></div><div><div class="marketprice" id="mp4">--</div><div class="marketchange" id="mc4"></div></div></div>
-   <div class="marketrow"><div><div class="marketname">S&P 500</div><div class="marketcode">美股大盤</div></div><div><div class="marketprice" id="mp5">--</div><div class="marketchange" id="mc5"></div></div></div>
-   <div class="marketrow"><div><div class="marketname">NASDAQ</div><div class="marketcode">美國科技股</div></div><div><div class="marketprice" id="mp6">--</div><div class="marketchange" id="mc6"></div></div></div>
-  </section>
-  <section class="panel calendar">
-   <h2>🗓 家庭記事 <span class="muted">內容保存在這台 iPad</span></h2>
-   <textarea class="note" id="memo" placeholder="今天要做的事…&#10;例如：&#10;・採買日用品&#10;・晚上家庭聚餐"></textarea>
-   <div class="noteHint">記事只儲存在目前瀏覽器，不會上傳到網站。請勿輸入私人或敏感資料。</div>
-  </section>
-  <section class="panel news">
-   <h2>📰 新聞快訊 <span class="muted">開啟新聞網站</span></h2>
-   <a href="https://www.cna.com.tw/" target="_blank">中央社｜國內外即時新聞</a>
-   <a href="https://news.google.com/?hl=zh-TW&gl=TW&ceid=TW:zh-Hant" target="_blank">Google 新聞｜台灣</a>
-   <a href="https://www.ithome.com.tw/" target="_blank">iThome｜科技與 IT 新聞</a>
-   <a href="https://www.ibm.com/support/pages/" target="_blank">IBM Support｜技術資訊</a>
-  </section>
- </main>
- <div class="footer"><span>資料來源：Open-Meteo／Yahoo Finance／新聞網站</span><button id="refresh" type="button">重新整理天氣</button></div>
-</div>
-<script>
+@media(max-width:720px){.grid{grid-template-columns:1fr}.time{font-size:64px}}
+</style></head><body><div class="shell">
+<header class="hero">
+<svg viewBox="0 0 1200 300" preserveAspectRatio="none"><circle cx="880" cy="70" r="46" fill="#fff3c4" opacity="0.95"/><path d="M0,300 L220,110 L420,300 Z" fill="#4a6b5e" opacity="0.85"/><path d="M300,300 L560,70 L820,300 Z" fill="#37544a" opacity="0.9"/><path d="M650,300 L920,120 L1200,300 Z" fill="#2c463d"/><path d="M0,300 L1200,300 L1200,262 Q800,232 420,258 Q160,276 0,262 Z" fill="#22392f" opacity="0.85"/></svg>
+<div class="heroIn"><div class="time"><span id="clock">--:--</span><span class="seconds" id="seconds">--</span></div>
+<div class="date" id="dateText"></div><div class="lunar" id="lunarText"></div></div></header>
+<main class="grid">
+<section class="panel"><h2>市場行情 <span class="muted" id="marketUpdated">載入中</span></h2><div id="market"></div></section>
+<div>
+<section class="panel"><h2>新北市天氣 <span class="muted" id="weatherUpdated">載入中</span></h2>
+<div class="wmain"><div class="wicon" id="weatherIcon">🌤️</div><div><span class="temp" id="temperature">--</span><span style="font-size:22px">°C</span><div class="wdesc" id="weatherDesc">取得天氣中…</div></div></div>
+<div class="wmeta"><span>體感 <b id="feels">--</b>°C</span><span>濕度 <b id="humidity">--</b>%</span><span>風速 <b id="wind">--</b> km/h</span><span>降雨 <b id="rain">--</b> mm</span></div></section>
+<section class="panel" style="margin-top:14px"><h2>本週</h2><div class="week" id="week"></div></section>
+</div></main>
+<div class="footer"><span>資料：Open-Meteo／Yahoo Finance（延遲報價）</span><button id="refresh" type="button">重新整理</button></div>
+</div><script>
 (function(){
- function pad(n){return n<10?'0'+n:n;}
- function updateClock(){
-  var d=new Date();
-  document.getElementById('clock').innerHTML=pad(d.getHours())+':'+pad(d.getMinutes());
-  document.getElementById('seconds').innerHTML=pad(d.getSeconds());
-  var days=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
-  document.getElementById('dateText').innerHTML=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日　'+days[d.getDay()];
- }
- updateClock();setInterval(updateClock,1000);
- var memo=document.getElementById('memo');
- try{memo.value=localStorage.getItem('homeDashboardMemo')||'';memo.addEventListener('input',function(){try{localStorage.setItem('homeDashboardMemo',memo.value);}catch(e){}});}catch(e){}
- function weatherText(code){
-  if(code===0)return ['☀️','晴朗'];
-  if(code===1||code===2)return ['🌤️','晴時多雲'];
-  if(code===3)return ['☁️','多雲'];
-  if(code===45||code===48)return ['🌫️','有霧'];
-  if(code>=51&&code<=67)return ['🌦️','有雨'];
-  if(code>=71&&code<=77)return ['🌨️','降雪'];
-  if(code>=80&&code<=82)return ['🌧️','陣雨'];
-  if(code>=95)return ['⛈️','雷雨'];
-  return ['🌥️','天氣變化中'];
- }
- function loadWeather(){
-  var url='https://api.open-meteo.com/v1/forecast?latitude=25.012&longitude=121.465&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FTaipei';
-  if(!window.fetch){document.getElementById('weatherDesc').innerHTML='此瀏覽器不支援天氣資料讀取';return;}
-  fetch(url).then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(data){
-   var c=data.current;var w=weatherText(c.weather_code);
-   document.getElementById('weatherIcon').innerHTML=w[0];
-   document.getElementById('weatherDesc').innerHTML=w[1];
-   document.getElementById('temperature').innerHTML=Math.round(c.temperature_2m);
-   document.getElementById('feels').innerHTML=Math.round(c.apparent_temperature);
-   document.getElementById('humidity').innerHTML=c.relative_humidity_2m;
-   document.getElementById('wind').innerHTML=Math.round(c.wind_speed_10m);
-   document.getElementById('rain').innerHTML=c.precipitation;
-   document.getElementById('weatherUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
-  }).catch(function(){document.getElementById('weatherDesc').innerHTML='暫時無法取得天氣，請稍後重試';document.getElementById('weatherUpdated').innerHTML='連線失敗';});
- }
- document.getElementById('refresh').addEventListener('click',function(){loadWeather();loadMarket();});
- loadWeather();setInterval(loadWeather,30*60*1000);
- // 農曆（Intl 中文曆，iOS 12 支援；不支援就隱藏）
- try{
-  var lf=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric',month:'long',day:'numeric'});
-  document.getElementById('lunarText').innerHTML='農曆 '+lf.format(new Date());
- }catch(e){document.getElementById('lunarText').innerHTML='簡單生活，掌握日常';}
- // 市場行情：Yahoo Finance 經 allorigins 跨域代理，抓不到顯示 --
- var symbols=['%5ETWII','2330.TW','2317.TW','%5ESOX','MU','%5EGSPC','%5EIXIC'];
- function fmt(n){return n>=1000?n.toLocaleString('en-US',{maximumFractionDigits:2}):n.toFixed(2);}
- function loadOne(i){
-  var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+symbols[i]+'?range=5d&interval=1d');
-  fetch(url).then(function(r){if(!r.ok)throw new Error('x');return r.json();}).then(function(d){
-   var res=d.chart.result[0];var closes=res.indicators.quote[0].close.filter(function(v){return v!==null;});
-   var last=res.meta.regularMarketPrice;var prev=closes.length>1?closes[closes.length-2]:res.meta.chartPreviousClose;
-   var ch=last-prev;var pct=prev?ch/prev*100:0;
-   document.getElementById('mp'+i).innerHTML=fmt(last);
-   var el=document.getElementById('mc'+i);
-   el.innerHTML=(ch>=0?'▲ +':'▼ ')+fmt(ch)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
-   el.className='marketchange '+(ch>=0?'up':'down');
-  }).catch(function(){document.getElementById('mp'+i).innerHTML='--';});
- }
- function loadMarket(){
-  if(!window.fetch)return;
-  for(var i=0;i<symbols.length;i++)loadOne(i);
-  document.getElementById('marketUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
- }
- loadMarket();setInterval(loadMarket,15*60*1000);
- // 夜間自動變暗 + 每天凌晨4點重新整理，避免常駐卡住
- function nightDim(){var h=new Date().getHours();document.body.style.opacity=(h>=23||h<6)?'0.55':'1';}
- nightDim();setInterval(nightDim,5*60*1000);
- setInterval(function(){var d=new Date();if(d.getHours()===4&&d.getMinutes()===0)location.reload();},60*1000);
+function pad(n){return n<10?'0'+n:n;}
+function clock(){var d=new Date();document.getElementById('clock').innerHTML=pad(d.getHours())+':'+pad(d.getMinutes());
+document.getElementById('seconds').innerHTML=pad(d.getSeconds());
+var days=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+document.getElementById('dateText').innerHTML=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日　'+days[d.getDay()];}
+clock();setInterval(clock,1000);
+try{var lf=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{month:'long',day:'numeric'});
+document.getElementById('lunarText').innerHTML='農曆 '+lf.format(new Date());}catch(e){}
+(function(){var d=new Date();var start=new Date(d);start.setDate(d.getDate()-d.getDay());
+var names=['日','一','二','三','四','五','六'];var h='';
+for(var i=0;i<7;i++){var x=new Date(start);x.setDate(start.getDate()+i);
+h+='<div class="day'+(x.getDate()===d.getDate()&&x.getMonth()===d.getMonth()?' today':'')+'"><div class="dw">週'+names[i]+'</div><div class="dn">'+x.getDate()+'</div></div>';}
+document.getElementById('week').innerHTML=h;})();
+var items=[['加權指數','TAIEX','%5ETWII'],['台積電','2330','2330.TW'],['鴻海','2317','2317.TW'],['費城半導體','SOX','%5ESOX'],['美光','MU','MU'],['那斯達克','NASDAQ','%5EIXIC'],['標普500','S&P 500','%5EGSPC']];
+var mh='';for(var i=0;i<items.length;i++){mh+='<div class="row"><div><div class="name">'+items[i][0]+'</div><div class="code">'+items[i][1]+'</div></div><div><div class="price" id="mp'+i+'">--</div><div class="chg" id="mc'+i+'"></div></div></div>';}
+document.getElementById('market').innerHTML=mh;
+function fmt(n){return n>=1000?n.toLocaleString('en-US',{maximumFractionDigits:2}):n.toFixed(2);}
+function loadOne(i){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com/v8/finance/chart/'+items[i][2]+'?range=1d&interval=1d');
+fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+var m=d.chart.result[0].meta;var last=m.regularMarketPrice;var prev=m.chartPreviousClose;
+var ch=last-prev;var pct=prev?ch/prev*100:0;
+document.getElementById('mp'+i).innerHTML=fmt(last);
+var el=document.getElementById('mc'+i);
+el.innerHTML=(ch>=0?'▲ +':'▼ ')+fmt(ch)+' ('+(pct>=0?'+':'')+pct.toFixed(2)+'%)';
+el.className='chg '+(ch>=0?'up':'down');
+}).catch(function(){document.getElementById('mp'+i).innerHTML='--';});}
+function loadMarket(){if(!window.fetch)return;for(var i=0;i<items.length;i++)loadOne(i);
+document.getElementById('marketUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});}
+function wtext(c){if(c===0)return['☀️','晴朗'];if(c<=2)return['🌤️','晴時多雲'];if(c===3)return['☁️','多雲'];
+if(c===45||c===48)return['🌫️','有霧'];if(c>=51&&c<=67)return['🌦️','有雨'];if(c>=80&&c<=82)return['🌧️','陣雨'];
+if(c>=95)return['⛈️','雷雨'];return['🌥️','天氣變化中'];}
+function loadWeather(){var url='https://api.open-meteo.com/v1/forecast?latitude=25.012&longitude=121.465&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FTaipei';
+fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var c=d.current;var w=wtext(c.weather_code);
+document.getElementById('weatherIcon').innerHTML=w[0];document.getElementById('weatherDesc').innerHTML=w[1];
+document.getElementById('temperature').innerHTML=Math.round(c.temperature_2m);
+document.getElementById('feels').innerHTML=Math.round(c.apparent_temperature);
+document.getElementById('humidity').innerHTML=c.relative_humidity_2m;
+document.getElementById('wind').innerHTML=Math.round(c.wind_speed_10m);
+document.getElementById('rain').innerHTML=c.precipitation;
+document.getElementById('weatherUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+}).catch(function(){document.getElementById('weatherDesc').innerHTML='暫時無法取得天氣';});}
+document.getElementById('refresh').addEventListener('click',function(){loadWeather();loadMarket();});
+loadWeather();loadMarket();setInterval(loadWeather,30*60*1000);setInterval(loadMarket,15*60*1000);
+function dim(){var h=new Date().getHours();document.body.style.opacity=(h>=23||h<6)?'0.55':'1';}
+dim();setInterval(dim,5*60*1000);
+setInterval(function(){var d=new Date();if(d.getHours()===4&&d.getMinutes()===0)location.reload();},60*1000);
 })();
-</script>
-</body>
-</html>
+</script></body></html>
