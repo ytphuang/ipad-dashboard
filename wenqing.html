@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>文青看板</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:-apple-system,"PingFang TC","Heiti TC",sans-serif;color:#223;background:#eef0ea}
+body{padding:6px}.shell{max-width:1180px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-radius:18px;min-height:250px;color:#fff;background:#3d5a52 url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center 35%/cover no-repeat}
+.heroIn{position:relative;z-index:1;padding:14px 24px;background:linear-gradient(90deg,rgba(0,0,0,.42),rgba(0,0,0,0) 62%),linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0) 45%)}
+.time{font-size:96px;font-weight:300;letter-spacing:-3px;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.seconds{font-size:24px;vertical-align:top;margin-left:6px}
+.date{font-size:24px;margin-top:4px}.lunar{font-size:17px;margin-top:3px}
+.quote{margin-top:16px;font-size:30px;line-height:1.45;font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.45);max-width:85%}
+.author{font-size:16px;margin-top:6px;opacity:.95}.caption{position:absolute;right:18px;bottom:12px;z-index:2;font-size:17px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6);background:rgba(0,0,0,.28);padding:5px 12px;border-radius:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;gap:8px;margin-top:8px}
+.panel{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 4px 14px rgba(50,55,60,.07)}
+.panel h2{font-size:20px;margin:0 0 8px;letter-spacing:1px;color:#3d5a52}
+.big{font-size:26px;font-weight:700;margin-bottom:6px}
+.body{font-size:18px;line-height:1.65;color:#3a454a}
+.hist{font-size:17px;line-height:1.7;color:#3a454a}
+.hist b{color:#b3541e}
+.ticker{background:#22392f;color:#fff;border-radius:12px;margin-top:8px;padding:8px 12px;overflow:hidden;white-space:nowrap;font-size:18px}
+.ticker b{color:#f7c873;margin-right:10px}
+.tick{display:inline-block;animation:tick 60s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.time{font-size:64px}.quote{font-size:23px}}
+</style></head><body><div class="shell">
+<header class="hero" id="hero"><div class="heroIn">
+<div class="time"><span id="clock">--:--</span><span class="seconds" id="seconds">--</span></div>
+<div class="date" id="dateText"></div><div class="lunar" id="lunarText"></div>
+<div class="quote" id="quote"></div><div class="author" id="author"></div>
+</div><div class="caption" id="caption"></div></header>
+<main class="grid">
+<section class="panel"><h2>成語典故</h2><div class="big" id="idiomName"></div><div class="body" id="idiomBody"></div></section>
+<section class="panel"><h2>歷史上的今天</h2><div class="hist" id="history">載入中…</div></section>
+</main>
+<div class="ticker"><b>冷知識</b><span class="tick" id="ticker"></span></div>
+</div><script>
+var QUOTES=[["知之為知之，不知為不知，是知也。", "孔子《論語》"], ["學而不思則罔，思而不學則殆。", "孔子《論語》"], ["上善若水，水善利萬物而不爭。", "老子《道德經》"], ["知人者智，自知者明。", "老子《道德經》"], ["路漫漫其修遠兮，吾將上下而求索。", "屈原《離騷》"], ["不以物喜，不以己悲。", "范仲淹《岳陽樓記》"], ["人生自古誰無死，留取丹心照汗青。", "文天祥《過零丁洋》"], ["山重水複疑無路，柳暗花明又一村。", "陸游《遊山西村》"], ["問渠那得清如許，為有源頭活水來。", "朱熹《觀書有感》"], ["紙上得來終覺淺，絕知此事要躬行。", "陸游《冬夜讀書示子聿》"], ["海內存知己，天涯若比鄰。", "王勃《送杜少府之任蜀州》"], ["會當凌絕頂，一覽眾山小。", "杜甫《望嶽》"], ["春風得意馬蹄疾，一日看盡長安花。", "孟郊《登科後》"], ["莫愁前路無知己，天下誰人不識君。", "高適《別董大》"], ["千磨萬擊還堅勁，任爾東西南北風。", "鄭燮《竹石》"], ["落紅不是無情物，化作春泥更護花。", "龔自珍《己亥雜詩》"], ["The only way to do great work is to love what you do.", "Steve Jobs"], ["Stay hungry, stay foolish.", "Steve Jobs"], ["In the middle of difficulty lies opportunity.", "Albert Einstein"], ["Life is what happens when you're busy making other plans.", "John Lennon"], ["Whether you think you can or you think you can't, you're right.", "Henry Ford"], ["Simplicity is the ultimate sophistication.", "Leonardo da Vinci"], ["知足者富。", "老子"], ["天行健，君子以自強不息。", "《易經》"], ["地勢坤，君子以厚德載物。", "《易經》"], ["不積跬步，無以至千里。", "《荀子》"], ["青，取之於藍，而青於藍。", "《荀子》"], ["工欲善其事，必先利其器。", "孔子《論語》"], ["己所不欲，勿施於人。", "孔子《論語》"], ["溫故而知新，可以為師矣。", "孔子《論語》"]];
+var IDIOMS=[["畫龍點睛", "張僧繇畫龍不點眼睛，點了龍就飛走。比喻關鍵一筆使整體生動。"], ["守株待兔", "宋人守著樹樁等兔子再撞上來。比喻不勞而獲、墨守成規。"], ["亡羊補牢", "羊丟了才修補羊圈。比喻事後補救，猶未為晚。"], ["刻舟求劍", "劍掉水裡在船舷刻記號找。比喻拘泥成法、不知變通。"], ["掩耳盜鈴", "捂住耳朵偷鈴鐺。比喻自欺欺人。"], ["狐假虎威", "狐狸借老虎威風嚇百獸。比喻倚仗他人勢力欺人。"], ["井底之蛙", "井底青蛙只看見一小片天。比喻見識狹窄。"], ["拔苗助長", "把禾苗拔高幫它長，結果全枯死。比喻急於求成、適得其反。"], ["胸有成竹", "畫竹前心中已有完整竹子。比喻做事前已有把握。"], ["三顧茅廬", "劉備三次拜訪諸葛亮。比喻誠心誠意邀請人才。"], ["臥薪嘗膽", "越王勾踐睡柴草、嘗苦膽。比喻刻苦自勵、發憤圖強。"], ["破釜沉舟", "項羽砸鍋沉船決一死戰。比喻下定決心、不留退路。"], ["紙上談兵", "趙括只會照兵書打仗而大敗。比喻空談理論、不能實行。"], ["負荊請罪", "廉頗背荊條向藺相如請罪。比喻主動認錯賠罪。"], ["完璧歸趙", "藺相如把和氏璧完整帶回趙國。比喻物歸原主、完好無損。"], ["毛遂自薦", "毛遂主動推薦自己出使楚國。比喻自告奮勇。"], ["聞雞起舞", "祖逖半夜聽雞叫就起來練劍。比喻勤奮刻苦。"], ["鑿壁偷光", "匡衡鑿牆借鄰居燭光讀書。比喻家貧好學。"], ["懸樑刺股", "孫敬、蘇秦讀書防瞌睡。比喻刻苦學習。"], ["一鳴驚人", "楚莊王三年不鳴、一鳴驚人。比喻平時默默、突然表現出眾。"], ["對牛彈琴", "對牛彈琴牛不理會。比喻對不懂的人講道理白費力。"], ["塞翁失馬", "邊塞老人丟馬後反而得福。比喻禍福相依、難以預料。"], ["葉公好龍", "葉公愛龍真龍來了卻嚇跑。比喻口頭愛好、並非真心。"], ["濫竽充數", "不會吹竽的人混在樂隊裡。比喻沒有真才實學、混在行家裡。"], ["買櫝還珠", "買了漂亮盒子退回珍珠。比喻捨本逐末、眼光短淺。"], ["邯鄲學步", "學邯鄲人走路反而忘了自己怎麼走。比喻模仿不成、失去本來面目。"], ["朝三暮四", "養猴人用朝三暮四騙猴子。比喻反覆無常。"], ["愚公移山", "愚公堅持挖山不止。比喻毅力堅定、不畏艱難。"], ["精衛填海", "精衛鳥銜石填海。比喻意志堅決、不達目的不止。"], ["夸父追日", "夸父追趕太陽渴死。比喻志向遠大或不自量力。"]];
+var FACTS=["章魚有三顆心臟，血液是藍色的。", "蜂蜜幾乎不會腐敗，考古學家在古埃及墓中發現三千年的蜂蜜仍可食用。", "香蕉和人類的基因約有六成相同。", "海獺睡覺時會牽著手，以免漂走。", "地球上每一天都比前一天長約 0.00000002 秒。", "太空中的太空人會長高約 5 公分，回到地球後恢復。", "貓頭鷹的眼睛不能轉動，靠脖子轉 270 度看四周。", "世界上最短的戰爭只打了 38 分鐘。", "雲的重量可以達 50 萬公斤，相當於 100 頭大象。", "你的鼻子可以分辨超過一兆種氣味。", "樹懶消化一片葉子需要長達一個月。", "金星的一天比它的一年還長。", "人類骨頭比鋼鐵還強，依重量計算約五倍。", "企鵝會用石頭向伴侶求婚。", "月球每年遠離地球約 3.8 公分。"];
+(function(){
+function pad(n){return n<10?'0'+n:n;}
+function clock(){var d=new Date();document.getElementById('clock').innerHTML=pad(d.getHours())+':'+pad(d.getMinutes());
+document.getElementById('seconds').innerHTML=pad(d.getSeconds());
+var days=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+document.getElementById('dateText').innerHTML=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日　'+days[d.getDay()];}
+clock();setInterval(clock,1000);
+try{var now=new Date();
+var yf=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{year:'numeric'}).format(now);
+var cy=parseInt(yf.replace(/[^0-9]/g,''),10);
+var stems='甲乙丙丁戊己庚辛壬癸';var branches='子丑寅卯辰巳午未申酉戌亥';var gz='';
+for(var gi=0;gi<yf.length-1;gi++){if(stems.indexOf(yf[gi])>=0&&branches.indexOf(yf[gi+1])>=0){gz=yf.substr(gi,2)+'年';break;}}
+if(!gz&&cy>=1&&cy<=60)gz=stems[(cy-1)%10]+branches[(cy-1)%12]+'年';
+var lf=new Intl.DateTimeFormat('zh-TW-u-ca-chinese',{month:'long',day:'numeric'});
+document.getElementById('lunarText').innerHTML='農曆 '+gz+lf.format(now);}catch(e){}
+var d=new Date();var dayNum=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+var q=QUOTES[dayNum%QUOTES.length];
+document.getElementById('quote').innerHTML='「'+q[0]+'」';
+document.getElementById('author').innerHTML='—— '+q[1];
+var im=IDIOMS[dayNum%IDIOMS.length];
+document.getElementById('idiomName').innerHTML=im[0];
+document.getElementById('idiomBody').innerHTML=im[1];
+var txt=FACTS.join('　◆　')+'　◆　';
+document.getElementById('ticker').innerHTML=txt+txt;
+var photos=[['photo-1506905925346-21bda4d32df4','瑞士・阿爾卑斯山'],['photo-1613395877344-13d4a8e0d49e','希臘・聖托里尼'],['photo-1493976040374-85c8e12f0c0e','日本・京都'],['photo-1531366936337-7c912a4589a7','冰島・極光'],['photo-1476514525535-07fb3b4ae5f1','加拿大・班夫湖區'],['photo-1507525428034-b723cf961d3e','熱帶海島・白沙灘'],['photo-1516483638261-f4dbaf036963','義大利・五漁村'],['photo-1467269204594-9661b134dd2b','德國・羅騰堡'],['photo-1470071459604-3b5ec3a7fe05','晨霧山丘'],['photo-1441974231531-c6227db76b6e','森林・陽光林道'],['photo-1501785888041-af3ef285b470','山湖日落'],['photo-1519681393784-d120267933ba','雪山星空'],['photo-1433086966358-54859d0ed716','瀑布與橋'],['photo-1472214103451-9374bd1c798e','田野夕陽'],['photo-1493246507139-91e8fad9978e','高山湖泊'],['photo-1500530855697-b586d89ba3ee','海岸公路']];
+function setPhoto(){var idx=Math.floor(Math.random()*photos.length);
+if(idx===setPhoto.last)idx=(idx+1)%photos.length;setPhoto.last=idx;
+var img=new Image();img.onload=function(){document.getElementById('hero').style.backgroundImage="url('https://images.unsplash.com/"+photos[idx][0]+"?w=1600&q=80')";document.getElementById('caption').innerHTML='📍 '+photos[idx][1];};
+img.src='https://images.unsplash.com/'+photos[idx][0]+'?w=1600&q=80';}
+setPhoto();setInterval(setPhoto,10*60*1000);
+function loadHistory(){var m=d.getMonth()+1;var dd=d.getDate();
+var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://zh.wikipedia.org/api/rest_v1/feed/onthisday/events/'+m+'/'+dd);
+fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
+var ev=data.events||[];var out=[];
+for(var i=0;i<ev.length&&out.length<4;i++){var e=ev[ev.length-1-i];if(e&&e.text)out.push('<b>'+e.year+'</b> '+e.text);}
+document.getElementById('history').innerHTML=out.length?out.join('<br>'):'今天暫無資料';
+}).catch(function(){document.getElementById('history').innerHTML='暫時無法取得歷史資料';});}
+loadHistory();
+function dim(){var h=new Date().getHours();document.body.style.opacity=(h>=23||h<6)?'0.55':'1';}
+dim();setInterval(dim,5*60*1000);
+setInterval(function(){var x=new Date();if(x.getHours()===4&&x.getMinutes()===0)location.reload();},60*1000);
+})();
+</script></body></html>
