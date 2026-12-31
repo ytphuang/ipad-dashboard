@@ -29,7 +29,7 @@ body{padding:10px}.shell{max-width:1180px;margin:0 auto}
 .week{display:flex;justify-content:space-between;margin-top:6px}
 .day{text-align:center;width:13%}.day .dw{font-size:12px;color:#8a9292}.day .dn{font-size:20px;font-weight:600;margin:4px 0}
 .day.today .dn{background:#3d5a52;color:#fff;border-radius:50%;width:34px;height:34px;line-height:34px;margin:4px auto}
-.ticker{background:#22392f;color:#fff;border-radius:12px;margin-top:14px;padding:10px 14px;overflow:hidden;white-space:nowrap;font-size:15px}.ticker b{color:#f7c873;margin-right:10px}.tick{display:inline-block;animation:tick 90s linear infinite}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{margin-top:14px;background:#22392f;color:#fff;border-radius:12px;padding:10px 14px;overflow:hidden;white-space:nowrap;font-size:15px}.ticker b{color:#f7c873;margin-right:10px}.tick{display:inline-block;animation:tick 90s linear infinite}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .footer{padding:10px 4px;color:#899194;font-size:11px;display:flex;justify-content:space-between}
 button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13px;font-size:12px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.time{font-size:64px}}
@@ -38,6 +38,7 @@ button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13p
 
 <div class="heroIn"><div class="time"><span id="clock">--:--</span><span class="seconds" id="seconds">--</span></div>
 <div class="date" id="dateText"></div><div class="lunar" id="lunarText"></div></div></header>
+<div class="ticker"><b>財經快訊</b><span class="tick" id="ticker">快訊載入中…</span></div>
 <main class="grid">
 <section class="panel"><h2>市場行情 <span class="muted" id="marketUpdated">載入中</span></h2><div id="market"></div></section>
 <div>
@@ -46,7 +47,6 @@ button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13p
 <div class="wmeta"><span>體感 <b id="feels">--</b>°C</span><span>濕度 <b id="humidity">--</b>%</span><span>風速 <b id="wind">--</b> km/h</span><span>降雨 <b id="rain">--</b> mm</span></div></section>
 <section class="panel"><h2>本週</h2><div class="week" id="week"></div></section>
 </div></main>
-<div class="ticker"><b>中央社財經</b><span class="tick" id="ticker">快訊載入中…</span></div>
 <div style="text-align:right;padding:8px 2px"><button id="refresh" type="button">重新整理</button></div>
 </div><script>
 (function(){
@@ -96,20 +96,34 @@ document.getElementById('wind').innerHTML=Math.round(c.wind_speed_10m);
 document.getElementById('rain').innerHTML=c.precipitation;
 document.getElementById('weatherUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
 }).catch(function(){document.getElementById('weatherDesc').innerHTML='暫時無法取得天氣';});}
-document.getElementById('refresh').addEventListener('click',function(){function loadNews(){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://feeds.feedburner.com/rsscna/finance');
+document.getElementById('refresh').addEventListener('click',function(){function loadNews(){var feeds=[['中央社','https://feeds.feedburner.com/rsscna/finance'],['中央社科技','https://feeds.feedburner.com/rsscna/technology']];
+var all=[];var done=0;
+function finish(){done++;if(done<feeds.length+1)return;
+if(all.length){var txt=all.join('　◆　')+'　◆　';if(loadNews.last!==txt){loadNews.last=txt;document.getElementById('ticker').innerHTML=txt+txt;}}}
+feeds.forEach(function(f){var url='https://api.allorigins.win/raw?url='+encodeURIComponent(f[1]);
 fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-var doc=new DOMParser().parseFromString(t,'text/xml');var items=doc.getElementsByTagName('item');var out=[];
-for(var i=0;i<items.length&&i<12;i++){var title=items[i].getElementsByTagName('title')[0];if(title)out.push(title.textContent);}
-if(out.length){var txt=out.join('　◆　')+'　◆　';document.getElementById('ticker').innerHTML=txt+txt;}
-}).catch(function(){});}
-loadWeather();loadMarket();loadNews();setInterval(loadNews,30*60*1000);});
-function loadNews(){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://feeds.feedburner.com/rsscna/finance');
+var doc=new DOMParser().parseFromString(t,'text/xml');var items=doc.getElementsByTagName('item');
+for(var i=0;i<items.length&&i<8;i++){var title=items[i].getElementsByTagName('title')[0];if(title)all.push('【'+f[0]+'】'+title.textContent);}
+finish();}).catch(finish);});
+var aurl='https://api.allorigins.win/raw?url='+encodeURIComponent('https://api.cnyes.com/media/api/v1/newslist/category/tw_stock?limit=8');
+fetch(aurl).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+var list=(d.items&&d.items.data)||[];for(var i=0;i<list.length;i++){if(list[i].title)all.push('【鉅亨】'+list[i].title);}
+finish();}).catch(finish);}
+loadWeather();loadMarket();loadNews();setInterval(loadNews,5*60*1000);});
+function loadNews(){var feeds=[['中央社','https://feeds.feedburner.com/rsscna/finance'],['中央社科技','https://feeds.feedburner.com/rsscna/technology']];
+var all=[];var done=0;
+function finish(){done++;if(done<feeds.length+1)return;
+if(all.length){var txt=all.join('　◆　')+'　◆　';if(loadNews.last!==txt){loadNews.last=txt;document.getElementById('ticker').innerHTML=txt+txt;}}}
+feeds.forEach(function(f){var url='https://api.allorigins.win/raw?url='+encodeURIComponent(f[1]);
 fetch(url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-var doc=new DOMParser().parseFromString(t,'text/xml');var items=doc.getElementsByTagName('item');var out=[];
-for(var i=0;i<items.length&&i<12;i++){var title=items[i].getElementsByTagName('title')[0];if(title)out.push(title.textContent);}
-if(out.length){var txt=out.join('　◆　')+'　◆　';document.getElementById('ticker').innerHTML=txt+txt;}
-}).catch(function(){});}
-loadWeather();loadMarket();loadNews();setInterval(loadNews,30*60*1000);setInterval(loadWeather,30*60*1000);setInterval(loadMarket,15*60*1000);
+var doc=new DOMParser().parseFromString(t,'text/xml');var items=doc.getElementsByTagName('item');
+for(var i=0;i<items.length&&i<8;i++){var title=items[i].getElementsByTagName('title')[0];if(title)all.push('【'+f[0]+'】'+title.textContent);}
+finish();}).catch(finish);});
+var aurl='https://api.allorigins.win/raw?url='+encodeURIComponent('https://api.cnyes.com/media/api/v1/newslist/category/tw_stock?limit=8');
+fetch(aurl).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+var list=(d.items&&d.items.data)||[];for(var i=0;i<list.length;i++){if(list[i].title)all.push('【鉅亨】'+list[i].title);}
+finish();}).catch(finish);}
+loadWeather();loadMarket();loadNews();setInterval(loadNews,5*60*1000);setInterval(loadWeather,30*60*1000);setInterval(loadMarket,15*60*1000);
 var photos=['photo-1506905925346-21bda4d32df4','photo-1464822759023-fed622ff2c3b','photo-1470071459604-3b5ec3a7fe05','photo-1441974231531-c6227db76b6e','photo-1472214103451-9374bd1c798e','photo-1501785888041-af3ef285b470','photo-1519681393784-d120267933ba','photo-1493246507139-91e8fad9978e','photo-1433086966358-54859d0ed716','photo-1500530855697-b586d89ba3ee'];
 function setPhoto(){var d=new Date();var idx=(d.getFullYear()*372+d.getMonth()*31+d.getDate()+d.getHours())%photos.length;
 var img=new Image();img.onload=function(){document.getElementById('hero').style.backgroundImage="url('https://images.unsplash.com/"+photos[idx]+"?w=1600&q=80')";};
