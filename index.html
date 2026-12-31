@@ -6,30 +6,30 @@
 <title>家庭資訊看板</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;font-family:-apple-system,"PingFang TC","Heiti TC",sans-serif;color:#223;background:#eef0ea}
-body{padding:10px}.shell{max-width:1180px;margin:0 auto}
-.hero{position:relative;overflow:hidden;border-radius:18px;min-height:200px;color:#fff;background:#3d5a52 url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center 35%/cover no-repeat}
+body{padding:6px}.shell{max-width:1180px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-radius:18px;min-height:215px;color:#fff;background:#3d5a52 url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center 35%/cover no-repeat}
 .hero svg{position:absolute;left:0;bottom:0;width:100%;height:75%}
-.heroIn{position:relative;z-index:1;padding:20px 26px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
-.time{font-size:100px;font-weight:300;letter-spacing:-3px;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.heroIn{position:relative;z-index:1;padding:12px 22px;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(0,0,0,0) 60%)}
+.time{font-size:112px;font-weight:300;letter-spacing:-3px;line-height:1.05;text-shadow:0 2px 12px rgba(0,0,0,.25)}
 .seconds{font-size:24px;vertical-align:top;margin-left:6px}
-.date{font-size:23px;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
-.lunar{font-size:16px;margin-top:4px;opacity:.95}
-.grid{display:block;margin-top:14px}.grid>div{display:grid;grid-template-columns:1fr 1fr;grid-gap:14px;gap:14px;margin-top:14px}
-.panel{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 14px rgba(50,55,60,.07)}
-.panel h2{font-size:19px;margin:0 0 10px;letter-spacing:1px}
+.date{font-size:26px;margin-top:6px;text-shadow:0 1px 6px rgba(0,0,0,.3)}
+.lunar{font-size:18px;margin-top:4px;opacity:.95}
+.grid{display:block;margin-top:8px}.grid>div{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;gap:8px;margin-top:8px}
+.panel{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 4px 14px rgba(50,55,60,.07)}
+.panel h2{font-size:22px;margin:0 0 6px;letter-spacing:1px}
 .muted{font-size:11px;color:#8a9292;font-weight:400;float:right}
-#market{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-gap:0 18px;gap:0 18px}.row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e8eae6}
-.row:last-child{border:0}.name{font-size:17px;font-weight:600}.code{font-size:12px;color:#899194}
-.price{font-size:19px;font-weight:600;text-align:right}.chg{font-size:14px;text-align:right}
+#market{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-gap:0 18px;gap:0 18px}.row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid #e8eae6}
+.row:last-child{border:0}.name{font-size:20px;font-weight:600}.code{font-size:12px;color:#899194}
+.price{font-size:22px;font-weight:600;text-align:right}.chg{font-size:16px;text-align:right}
 .up{color:#c0392b}.down{color:#1e8449}
 .wmain{display:flex;align-items:center}.wicon{font-size:52px;margin-right:16px}
-.temp{font-size:64px;font-weight:300}.wdesc{font-size:19px;color:#5d696c}
-.wmeta{font-size:15px;margin-top:12px;padding-top:10px;border-top:1px solid #e2e4e1;color:#5f6a6d;font-size:13px}
+.temp{font-size:76px;font-weight:300}.wdesc{font-size:22px;color:#5d696c}
+.wmeta{font-size:15px;margin-top:8px;padding-top:7px;border-top:1px solid #e2e4e1;color:#5f6a6d;font-size:13px}
 .wmeta span{margin-right:14px}
 .week{display:flex;justify-content:space-between;margin-top:6px}
-.day{text-align:center;width:13%}.day .dw{font-size:14px;color:#8a9292}.day .dn{font-size:24px;font-weight:600;margin:4px 0}
+.day{text-align:center;width:13%}.day .dw{font-size:14px;color:#8a9292}.day .dn{font-size:28px;font-weight:600;margin:4px 0}
 .day.today .dn{background:#3d5a52;color:#fff;border-radius:50%;width:34px;height:34px;line-height:34px;margin:4px auto}
-.ticker{margin-top:14px;background:#22392f;color:#fff;border-radius:12px;padding:10px 14px;overflow:hidden;white-space:nowrap;font-size:17px}.ticker b{color:#f7c873;margin-right:10px}.tick{display:inline-block;animation:tick 90s linear infinite}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker{margin-top:8px;background:#22392f;color:#fff;border-radius:12px;padding:7px 12px;overflow:hidden;white-space:nowrap;font-size:20px}.ticker b{color:#f7c873;margin-right:10px}.tick{display:inline-block;animation:tick 90s linear infinite}@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .footer{padding:10px 4px;color:#899194;font-size:11px;display:flex;justify-content:space-between}
 button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13px;font-size:12px}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.time{font-size:64px}}
@@ -125,10 +125,10 @@ var list=(d.items&&d.items.data)||[];for(var i=0;i<list.length;i++){if(list[i].t
 finish();}).catch(finish);}
 loadWeather();loadMarket();loadNews();setInterval(loadNews,5*60*1000);setInterval(loadWeather,30*60*1000);setInterval(loadMarket,15*60*1000);
 var photos=['photo-1506905925346-21bda4d32df4','photo-1464822759023-fed622ff2c3b','photo-1470071459604-3b5ec3a7fe05','photo-1441974231531-c6227db76b6e','photo-1472214103451-9374bd1c798e','photo-1501785888041-af3ef285b470','photo-1519681393784-d120267933ba','photo-1493246507139-91e8fad9978e','photo-1433086966358-54859d0ed716','photo-1500530855697-b586d89ba3ee'];
-function setPhoto(){var d=new Date();var idx=(d.getFullYear()*372+d.getMonth()*31+d.getDate()+d.getHours())%photos.length;
+function setPhoto(){var d=new Date();var idx=Math.floor(Math.random()*photos.length);if(idx===setPhoto.last)idx=(idx+1)%photos.length;setPhoto.last=idx;
 var img=new Image();img.onload=function(){document.getElementById('hero').style.backgroundImage="url('https://images.unsplash.com/"+photos[idx]+"?w=1600&q=80')";};
 img.src='https://images.unsplash.com/'+photos[idx]+'?w=1600&q=80';}
-setPhoto();setInterval(setPhoto,60*60*1000);
+setPhoto();setInterval(setPhoto,10*60*1000);
 function dim(){var h=new Date().getHours();document.body.style.opacity=(h>=23||h<6)?'0.55':'1';}
 dim();setInterval(dim,5*60*1000);
 setInterval(function(){var d=new Date();if(d.getHours()===4&&d.getMinutes()===0)location.reload();},60*1000);
