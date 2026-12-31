@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#e8e4dc">
+<title>家庭資訊看板</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,"PingFang TC","Heiti TC",sans-serif;color:#20252b;background:#e9e5dc}
+body{padding:12px}
+.shell{max-width:1180px;margin:0 auto}
+.hero{position:relative;overflow:hidden;border-radius:18px;padding:22px 26px 20px;background:linear-gradient(120deg,rgba(22,43,54,.88),rgba(71,91,92,.68)),linear-gradient(135deg,#d9b88f,#8ea4a0);color:#fff;min-height:210px;box-shadow:0 8px 24px rgba(30,40,45,.13)}
+.hero:after{content:"";position:absolute;right:-25px;top:-75px;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 45% 45%,#f4c17b 0,#e7a86c 28%,rgba(231,168,108,.12) 29%,transparent 70%);opacity:.75}
+.heroTop{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:14px;letter-spacing:2px;color:#e7e9e6}
+.time{position:relative;z-index:1;font-size:clamp(54px,9vw,92px);font-weight:300;letter-spacing:-4px;line-height:1.08;margin-top:10px}
+.seconds{font-size:24px;letter-spacing:0;vertical-align:top;margin-left:7px;opacity:.85}
+.date{position:relative;z-index:1;font-size:20px;margin-top:8px}
+.lunar{position:relative;z-index:1;font-size:13px;color:#e2e5e1;margin-top:5px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;margin-top:14px}
+.panel{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:17px 19px;box-shadow:0 5px 18px rgba(50,55,60,.06);min-width:0}
+.panel h2{font-size:17px;font-weight:600;margin:0 0 13px;letter-spacing:1px;display:flex;align-items:center;justify-content:space-between}
+.muted{font-size:12px;color:#7c8588;font-weight:400;letter-spacing:0}
+.weatherMain{display:flex;align-items:center;gap:16px}
+.weatherIcon{font-size:54px;line-height:1}
+.temp{font-size:54px;font-weight:300;letter-spacing:-2px}
+.weatherDesc{font-size:16px;color:#5d696c}
+.weatherMeta{display:flex;flex-wrap:wrap;gap:15px;margin-top:14px;padding-top:12px;border-top:1px solid #e2e4e1;color:#5f6a6d;font-size:13px}
+.marketrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #e7e8e5;gap:8px}
+.marketrow:last-child{border-bottom:0}
+.marketname{font-size:15px;font-weight:600}
+.marketcode{font-size:11px;color:#899194;margin-top:2px}
+.marketlink{font-size:12px;color:#537c78;text-decoration:none;white-space:nowrap}
+.marketlink:after{content:" ↗"}
+.calendar{min-height:175px}
+.note{width:100%;min-height:105px;resize:vertical;border:1px solid #e1e4e1;border-radius:10px;padding:11px;background:#fbfcfa;font:14px/1.6 inherit;color:#30383a;outline:none}
+.noteHint{font-size:11px;color:#8a9292;margin-top:7px}
+.news a{display:block;padding:10px 0;border-bottom:1px solid #e7e8e5;color:#344c50;text-decoration:none;font-size:14px}
+.news a:last-child{border:0}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:13px 4px;color:#899194;font-size:11px}
+button{border:0;border-radius:20px;background:#526f6d;color:#fff;padding:8px 13px;font-size:12px}
+@media(max-width:720px){body{padding:7px}.grid{grid-template-columns:1fr}.hero{padding:18px;min-height:190px}.panel{padding:15px}.time{font-size:64px}}
+</style>
+</head>
+<body>
+<div class="shell">
+ <header class="hero">
+  <div class="heroTop"><span>◉ 家庭資訊看板</span><span id="cityLabel">新北市・台灣時間</span></div>
+  <div class="time"><span id="clock">--:--</span><span class="seconds" id="seconds">--</span></div>
+  <div class="date" id="dateText">正在載入日期…</div>
+  <div class="lunar">HOME DASHBOARD　・　簡單生活，掌握日常</div>
+ </header>
+ <main class="grid">
+  <section class="panel">
+   <h2>☁ 天氣資訊 <span class="muted" id="weatherUpdated">資料載入中</span></h2>
+   <div class="weatherMain">
+    <div class="weatherIcon" id="weatherIcon">🌤️</div>
+    <div><div class="temp"><span id="temperature">--</span><span style="font-size:22px">°C</span></div><div class="weatherDesc" id="weatherDesc">正在取得新北市天氣…</div></div>
+   </div>
+   <div class="weatherMeta">
+    <span>體感 <b id="feels">--</b>°C</span>
+    <span>濕度 <b id="humidity">--</b>%</span>
+    <span>風速 <b id="wind">--</b> km/h</span>
+    <span>降雨 <b id="rain">--</b> mm</span>
+   </div>
+  </section>
+  <section class="panel">
+   <h2>📈 市場行情 <span class="muted">點選查看最新報價</span></h2>
+   <div class="marketrow"><div><div class="marketname">台灣加權指數</div><div class="marketcode">TAIEX</div></div><a class="marketlink" href="https://tw.stock.yahoo.com/indices/%5ETWII" target="_blank">Yahoo 股市</a></div>
+   <div class="marketrow"><div><div class="marketname">台積電</div><div class="marketcode">2330.TW</div></div><a class="marketlink" href="https://tw.stock.yahoo.com/quote/2330.TW" target="_blank">查看行情</a></div>
+   <div class="marketrow"><div><div class="marketname">鴻海</div><div class="marketcode">2317.TW</div></div><a class="marketlink" href="https://tw.stock.yahoo.com/quote/2317.TW" target="_blank">查看行情</a></div>
+   <div class="marketrow"><div><div class="marketname">S&amp;P 500</div><div class="marketcode">美股大盤</div></div><a class="marketlink" href="https://finance.yahoo.com/quote/%5EGSPC/" target="_blank">查看行情</a></div>
+   <div class="marketrow"><div><div class="marketname">NASDAQ</div><div class="marketcode">美國科技股</div></div><a class="marketlink" href="https://finance.yahoo.com/quote/%5EIXIC/" target="_blank">查看行情</a></div>
+  </section>
+  <section class="panel calendar">
+   <h2>🗓 家庭記事 <span class="muted">內容保存在這台 iPad</span></h2>
+   <textarea class="note" id="memo" placeholder="今天要做的事…&#10;例如：&#10;・採買日用品&#10;・晚上家庭聚餐"></textarea>
+   <div class="noteHint">記事只儲存在目前瀏覽器，不會上傳到網站。請勿輸入私人或敏感資料。</div>
+  </section>
+  <section class="panel news">
+   <h2>📰 新聞快訊 <span class="muted">開啟新聞網站</span></h2>
+   <a href="https://www.cna.com.tw/" target="_blank">中央社｜國內外即時新聞</a>
+   <a href="https://news.google.com/?hl=zh-TW&gl=TW&ceid=TW:zh-Hant" target="_blank">Google 新聞｜台灣</a>
+   <a href="https://www.ithome.com.tw/" target="_blank">iThome｜科技與 IT 新聞</a>
+   <a href="https://www.ibm.com/support/pages/" target="_blank">IBM Support｜技術資訊</a>
+  </section>
+ </main>
+ <div class="footer"><span>資料來源：Open-Meteo／Yahoo Finance／新聞網站</span><button id="refresh" type="button">重新整理天氣</button></div>
+</div>
+<script>
+(function(){
+ function pad(n){return n<10?'0'+n:n;}
+ function updateClock(){
+  var d=new Date();
+  document.getElementById('clock').innerHTML=pad(d.getHours())+':'+pad(d.getMinutes());
+  document.getElementById('seconds').innerHTML=pad(d.getSeconds());
+  var days=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+  document.getElementById('dateText').innerHTML=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日　'+days[d.getDay()];
+ }
+ updateClock();setInterval(updateClock,1000);
+ var memo=document.getElementById('memo');
+ try{memo.value=localStorage.getItem('homeDashboardMemo')||'';memo.addEventListener('input',function(){try{localStorage.setItem('homeDashboardMemo',memo.value);}catch(e){}});}catch(e){}
+ function weatherText(code){
+  if(code===0)return ['☀️','晴朗'];
+  if(code===1||code===2)return ['🌤️','晴時多雲'];
+  if(code===3)return ['☁️','多雲'];
+  if(code===45||code===48)return ['🌫️','有霧'];
+  if(code>=51&&code<=67)return ['🌦️','有雨'];
+  if(code>=71&&code<=77)return ['🌨️','降雪'];
+  if(code>=80&&code<=82)return ['🌧️','陣雨'];
+  if(code>=95)return ['⛈️','雷雨'];
+  return ['🌥️','天氣變化中'];
+ }
+ function loadWeather(){
+  var url='https://api.open-meteo.com/v1/forecast?latitude=25.012&longitude=121.465&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&timezone=Asia%2FTaipei';
+  if(!window.fetch){document.getElementById('weatherDesc').innerHTML='此瀏覽器不支援天氣資料讀取';return;}
+  fetch(url).then(function(r){if(!r.ok)throw new Error('network');return r.json();}).then(function(data){
+   var c=data.current;var w=weatherText(c.weather_code);
+   document.getElementById('weatherIcon').innerHTML=w[0];
+   document.getElementById('weatherDesc').innerHTML=w[1];
+   document.getElementById('temperature').innerHTML=Math.round(c.temperature_2m);
+   document.getElementById('feels').innerHTML=Math.round(c.apparent_temperature);
+   document.getElementById('humidity').innerHTML=c.relative_humidity_2m;
+   document.getElementById('wind').innerHTML=Math.round(c.wind_speed_10m);
+   document.getElementById('rain').innerHTML=c.precipitation;
+   document.getElementById('weatherUpdated').innerHTML='更新 '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'});
+  }).catch(function(){document.getElementById('weatherDesc').innerHTML='暫時無法取得天氣，請稍後重試';document.getElementById('weatherUpdated').innerHTML='連線失敗';});
+ }
+ document.getElementById('refresh').addEventListener('click',loadWeather);
+ loadWeather();setInterval(loadWeather,30*60*1000);
+})();
+</script>
+</body>
+</html>
