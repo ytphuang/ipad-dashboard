@@ -80,13 +80,16 @@ if(idx===setPhoto.last)idx=(idx+1)%photos.length;setPhoto.last=idx;
 var img=new Image();img.onload=function(){document.getElementById('hero').style.backgroundImage="url('https://images.unsplash.com/"+photos[idx][0]+"?w=1600&q=80')";document.getElementById('caption').innerHTML='📍 '+photos[idx][1];};
 img.src='https://images.unsplash.com/'+photos[idx][0]+'?w=1600&q=80';}
 setPhoto();setInterval(setPhoto,10*60*1000);
-function loadHistory(){var m=d.getMonth()+1;var dd=d.getDate();
-var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://zh.wikipedia.org/api/rest_v1/feed/onthisday/events/'+m+'/'+dd);
+function loadHistory(attempt){attempt=attempt||0;var d=new Date();var m=d.getMonth()+1;var dd=d.getDate();
+var api='https://zh.wikipedia.org/api/rest_v1/feed/onthisday/events/'+m+'/'+dd;
+var url=attempt===0?api+'?origin=*':(attempt===1?'https://api.allorigins.win/raw?url='+encodeURIComponent(api):'https://corsproxy.io/?url='+encodeURIComponent(api));
 fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
 var ev=data.events||[];var out=[];
 for(var i=0;i<ev.length&&out.length<4;i++){var e=ev[ev.length-1-i];if(e&&e.text)out.push('<b>'+e.year+'</b> '+e.text);}
 document.getElementById('history').innerHTML=out.length?out.join('<br>'):'今天暫無資料';
-}).catch(function(){document.getElementById('history').innerHTML='暫時無法取得歷史資料';});}
+}).catch(function(){if(attempt<2)setTimeout(function(){loadHistory(attempt+1);},4000);
+else{document.getElementById('history').innerHTML='暫時無法取得歷史資料，稍後自動重試。';
+setTimeout(function(){loadHistory(0);},10*60*1000);}});}
 loadHistory();
 function dim(){var h=new Date().getHours();document.body.style.opacity=(h>=23||h<6)?'0.55':'1';}
 dim();setInterval(dim,5*60*1000);
@@ -118,14 +121,18 @@ for(var i=0;i<TERMS.length;i++){var t=TERMS[i];
 if(d.getMonth()+1>t[0]||(d.getMonth()+1===t[0]&&d.getDate()>=t[1])){cur=t;next=TERMS[(i+1)%TERMS.length];}}
 document.getElementById('termTitle').innerHTML='目前節氣：'+cur[2];
 document.getElementById('termBody').innerHTML=cur[3]+'<br>下一個節氣：'+next[2]+'（約 '+next[0]+'/'+next[1]+'）';
-function loadApod(){var url='https://api.allorigins.win/raw?url='+encodeURIComponent('https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY');
+function loadApod(attempt){attempt=attempt||0;
+var api='https://api.nasa.gov/planetary/apod?api_key=DEMO_KEY';
+var url=attempt===0?api:(attempt===1?'https://api.allorigins.win/raw?url='+encodeURIComponent(api):'https://corsproxy.io/?url='+encodeURIComponent(api));
 fetch(url).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
 if(data.media_type==='image'&&data.url)document.getElementById('apodImg').src=data.url;
 document.getElementById('apodTitle').innerHTML=data.title||'NASA 每日天文圖';
-var ex=data.explanation||'';if(ex.length>220)ex=ex.substring(0,220)+'…';
+var ex=(data.explanation||'');if(ex.length>220)ex=ex.substr(0,220)+'…';
 document.getElementById('apodBody').innerHTML=ex;
-}).catch(function(){document.getElementById('apodTitle').innerHTML='NASA 每日天文圖';
-document.getElementById('apodBody').innerHTML='暫時無法取得天文圖，請稍後重新整理。';});}
+}).catch(function(){if(attempt<2)setTimeout(function(){loadApod(attempt+1);},4000);
+else{document.getElementById('apodTitle').innerHTML='NASA 每日天文圖';
+document.getElementById('apodBody').innerHTML='暫時無法取得天文圖，稍後會自動重試。';
+setTimeout(function(){loadApod(0);},10*60*1000);}});}
 loadApod();
 })();
 </script></body></html>
