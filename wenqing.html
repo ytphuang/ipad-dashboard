@@ -102,18 +102,18 @@ var pm=POEMS[seed%POEMS.length];
 document.getElementById('poemTitle').innerHTML=pm[0];
 document.getElementById('poemBody').innerHTML=pm[1];
 document.getElementById('poemNote').innerHTML=pm[2];
-var ar=ARTS[seed%ARTS.length];
+var ar=ARTS[rotateHourly.first?Math.floor(Math.random()*ARTS.length):seed%ARTS.length];
 document.getElementById('artImg').src=ar[1];
 document.getElementById('artTitle').innerHTML=ar[0];
 document.getElementById('artBody').innerHTML=ar[2];
-var he=HERITAGE[seed%HERITAGE.length];
+var he=HERITAGE[rotateHourly.first?Math.floor(Math.random()*HERITAGE.length):seed%HERITAGE.length];
 document.getElementById('heritageImg').src=he[2];
 document.getElementById('heritageTitle').innerHTML=he[0]+'・'+he[1];
 document.getElementById('heritageBody').innerHTML=he[3];
 var ph=PHILO[seed%PHILO.length];
 document.getElementById('philoBody').innerHTML='「'+ph[0]+'」';
 document.getElementById('philoAuthor').innerHTML='—— '+ph[1];}
-rotateHourly();setInterval(rotateHourly,60*60*1000);
+rotateHourly.first=true;rotateHourly();rotateHourly.first=false;setInterval(rotateHourly,30*60*1000);
 var cur=TERMS[TERMS.length-1],next=TERMS[0];
 for(var i=0;i<TERMS.length;i++){var t=TERMS[i];
 if(d.getMonth()+1>t[0]||(d.getMonth()+1===t[0]&&d.getDate()>=t[1])){cur=t;next=TERMS[(i+1)%TERMS.length];}}
