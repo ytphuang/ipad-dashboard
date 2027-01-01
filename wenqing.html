@@ -121,4 +121,4 @@ document.getElementById('termTitle').innerHTML='目前節氣：'+cur[2];
 document.getElementById('termBody').innerHTML=cur[3]+'<br>下一個節氣：'+next[2]+'（約 '+next[0]+'/'+next[1]+'）';
 
 })();
-</script></body></html>
+</script><script>var autoReloadStart=Date.now();setInterval(function(){location.reload();},30*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-autoReloadStart>5*60*1000)location.reload();});</script></body></html>

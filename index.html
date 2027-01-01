@@ -133,4 +133,4 @@ function dim(){var h=new Date().getHours();document.body.style.opacity=(h>=23||h
 dim();setInterval(dim,5*60*1000);
 setInterval(function(){var d=new Date();if(d.getHours()===4&&d.getMinutes()===0)location.reload();},60*1000);
 })();
-</script></body></html>
+</script><script>var autoReloadStart=Date.now();setInterval(function(){location.reload();},30*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-autoReloadStart>5*60*1000)location.reload();});</script></body></html>
