@@ -121,4 +121,7 @@ document.getElementById('termTitle').innerHTML='目前節氣：'+cur[2];
 document.getElementById('termBody').innerHTML=cur[3]+'<br>下一個節氣：'+next[2]+'（約 '+next[0]+'/'+next[1]+'）';
 
 })();
-</script><script>var autoReloadStart=Date.now();setInterval(function(){location.reload();},30*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-autoReloadStart>5*60*1000)location.reload();});</script></body></html>
+</script><script>var autoReloadStart=Date.now();setInterval(function(){location.reload();},30*60*1000);document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-autoReloadStart>5*60*1000)location.reload();});</script><div style="position:fixed;top:14px;right:14px;z-index:99">
+<button onclick="location.reload()" style="width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.82);font-size:26px;color:#33524a;box-shadow:0 2px 10px rgba(0,0,0,.18)">↻</button>
+<button onclick="document.body.style.opacity=document.body.style.opacity==='0.45'?'1':'0.45'" style="width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.82);font-size:24px;color:#33524a;box-shadow:0 2px 10px rgba(0,0,0,.18);margin-left:8px">☾</button>
+</div></body></html>
