@@ -98,7 +98,7 @@ var POEMS=[["靜夜思・李白", "床前明月光，疑是地上霜。\n舉頭�
 (function(){
 var d=new Date();var dayNum=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
 function rotateHourly(){var now=new Date();var seed=Math.floor((now-new Date(now.getFullYear(),0,0))/86400000)*24+now.getHours();
-var pm=POEMS[seed%POEMS.length];
+var pm=POEMS[rotateHourly.first?Math.floor(Math.random()*POEMS.length):seed%POEMS.length];
 document.getElementById('poemTitle').innerHTML=pm[0];
 document.getElementById('poemBody').innerHTML=pm[1];
 document.getElementById('poemNote').innerHTML=pm[2];
@@ -110,7 +110,7 @@ var he=HERITAGE[rotateHourly.first?Math.floor(Math.random()*HERITAGE.length):see
 document.getElementById('heritageImg').src=he[2];
 document.getElementById('heritageTitle').innerHTML=he[0]+'・'+he[1];
 document.getElementById('heritageBody').innerHTML=he[3];
-var ph=PHILO[seed%PHILO.length];
+var ph=PHILO[rotateHourly.first?Math.floor(Math.random()*PHILO.length):seed%PHILO.length];
 document.getElementById('philoBody').innerHTML='「'+ph[0]+'」';
 document.getElementById('philoAuthor').innerHTML='—— '+ph[1];}
 rotateHourly.first=true;rotateHourly();rotateHourly.first=false;setInterval(rotateHourly,30*60*1000);
